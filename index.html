@@ -1,29 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The Latest News Today</title>
+  <meta name="description" content="A lightweight static news site you can host on GitHub Pages." />
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <h1>The Latest News Today</h1>
-    <input type="text" id="search" placeholder="Search news...">
-    <select id="category">
-      <option value="">All Categories</option>
-      <option value="business">Business</option>
-      <option value="entertainment">Entertainment</option>
-      <option value="health">Health</option>
-      <option value="science">Science</option>
-      <option value="sports">Sports</option>
-      <option value="technology">Technology</option>
-    </select>
+  <header class="center">
+    <div class="brand">
+      <div class="logo">TLN</div>
+      <div>
+        <div class="title">The Latest News Today</div>
+        <div class="subtitle">Fresh headlines — static site, GitHub Pages ready</div>
+      </div>
+    </div>
+    <div class="controls">
+      <input id="q" class="search" placeholder="Search headlines (press Enter)" />
+      <button id="searchBtn" class="btn">Search</button>
+    </div>
   </header>
-  <main id="news-container"></main>
-  <footer>
-    <p>&copy; 2025 The Latest News Today</p>
+
+  <main class="center">
+    <div class="filters" id="categories">
+      <div class="chip" data-cat="general">General</div>
+      <div class="chip" data-cat="business">Business</div>
+      <div class="chip" data-cat="technology">Technology</div>
+      <div class="chip" data-cat="entertainment">Entertainment</div>
+      <div class="chip" data-cat="sports">Sports</div>
+      <div class="chip" data-cat="science">Science</div>
+      <div class="chip" data-cat="health">Health</div>
+    </div>
+
+    <section id="feed" class="grid" aria-live="polite">
+      <!-- articles injected here -->
+    </section>
+  </main>
+
+  <footer class="center">
+    <div>Built for GitHub Pages • Replace the API key inside script.js to fetch live articles.</div>
+    <div style="margin-top:6px">Designed for quick publishing to Adsterra or other ad networks.</div>
   </footer>
+
   <script src="script.js"></script>
+
+  <!-- Adsterra Placeholder Script -->
+  <!-- Replace YOUR_AD_CODE with the code provided by Adsterra -->
+  <!-- Example:
+  <script type="text/javascript" src="//plXXXXXXXX.profitablegatecpm.com/ab/cd/ef.js"></script>
+  -->
 </body>
 </html>
